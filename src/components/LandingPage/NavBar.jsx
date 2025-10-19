@@ -17,7 +17,7 @@ import { Button } from "../ui/button";
 
 
 
-export default function LandingNavbar({ user = null }) {
+export default function LandingNavbar() {
 
 
   return (
@@ -48,33 +48,7 @@ export default function LandingNavbar({ user = null }) {
             </Link>
           </div>
 
-            {/* authentication */}
-            {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="rounded-full focus:outline-none">
-                    <Avatar>
-                      <AvatarImage src={user.image} alt={user.name} />
-                      <AvatarFallback>{user.name?.slice(0, 2)}</AvatarFallback>
-                    </Avatar>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem asChild>
-                    <Link href="/dashboard">Dashboard</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/profile">Profile</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/settings">Settings</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/signout">Sign out</Link>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
+  
               <div className="hidden sm:flex items-center gap-2">
                 <Link href="/signin">
                   <Button variant="ghost" size="sm">
@@ -85,7 +59,6 @@ export default function LandingNavbar({ user = null }) {
                   <Button size="sm">Sign up</Button>
                 </Link>
               </div>
-            )}
 
             {/* mobile menu trigger */}
             <div className="md:hidden">
@@ -99,11 +72,6 @@ export default function LandingNavbar({ user = null }) {
                   <div className="flex items-center justify-between py-4">
                     <SheetTitle className="sr-only">Menu</SheetTitle>
                     <Image src={logo} alt="Rozgaari Logo" width={40} height={40} />
-                    {/* <SheetTrigger asChild>
-                      <Button variant="ghost" size="icon" aria-label="Close menu">
-                        <X className="h-5 w-5" />
-                      </Button>
-                    </SheetTrigger> */}
                   </div>
 
                   <div className="mt-4 space-y-4">
@@ -124,19 +92,7 @@ export default function LandingNavbar({ user = null }) {
                       </Link>
                     </div>
 
-                    <div className="pt-4">
-                      {user ? (
-                        <div className="flex items-center gap-3">
-                          <Avatar>
-                            <AvatarImage src={user.image} alt={user.name} />
-                            <AvatarFallback>{user.name?.slice(0, 2)}</AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <div className="font-semibold">{user.name}</div>
-                            <div className="text-sm text-muted-foreground">{user.email}</div>
-                          </div>
-                        </div>
-                      ) : (
+                    <div className="pt-4">(
                         <div className="flex gap-2">
                           <Link href="/signin" className="w-full">
                             <Button variant="ghost" className="w-full">
@@ -147,7 +103,6 @@ export default function LandingNavbar({ user = null }) {
                             <Button className="w-full">Sign up</Button>
                           </Link>
                         </div>
-                      )}
                     </div>
                   </div>
                 </SheetContent>
