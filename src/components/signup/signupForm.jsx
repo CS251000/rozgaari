@@ -58,6 +58,17 @@ export function SignUpForm() {
               <Label htmlFor="password">Password</Label>
               <Input name="password" id="password" type="password" />
             </div>
+            <div className="grid gap-2">
+              <Label htmlFor="role">Role</Label>
+              <select
+                name="role"
+                id="role"
+                className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <option value="JobSeeker">Job Seeker</option>
+                <option value="JobGiver">Job Giver</option>
+              </select>
+            </div>
             <Button formAction={signup} type="submit" className="w-full">
               Create an account
             </Button>

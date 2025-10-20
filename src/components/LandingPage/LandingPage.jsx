@@ -1,9 +1,27 @@
-import React from 'react'
-import Link from 'next/link'
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { createClient } from '@/utils/supabase/client';
+import LandingNavbar from './NavBar';
 
 export default function LandingPage() {
+  const [user, setUser] = useState(null);
+  const supabase = createClient();
+
+  useEffect(() => {
+    const getUser = async () => {
+      const { data } = await supabase.auth.getUser();
+      setUser(data.user);
+    };
+
+    getUser();
+  }, [supabase.auth]);
+
   return (
-    <div className="container mx-auto px-4 py-12 flex-1 flex flex-col items-center justify-center">
+    <>
+      <LandingNavbar user={user} />
+      <div className="container mx-auto px-4 py-12 flex-1 flex flex-col items-center justify-center">
         <h1 className="text-4xl font-extrabold text-center mb-6">
           Welcome to <span className="text-indigo-600">RozGaari</span>
         </h1>
@@ -24,7 +42,7 @@ export default function LandingPage() {
             <p className="text-gray-600 mb-6">
               Create your profile, browse jobs, and apply to opportunities that match your skills.
             </p>
-            <Link href="/">
+            <Link href="/auth/login">
               <div className="inline-block bg-indigo-600 text-white px-6 py-2 rounded-full font-medium hover:bg-indigo-700 transition-colors">
                 Sign In as Seeker
               </div>
@@ -42,7 +60,7 @@ export default function LandingPage() {
             <p className="text-gray-600 mb-6">
               Post job openings, manage applications, and find the best candidates for your organization.
             </p>
-            <Link href="/">
+            <Link href="/auth/login">
               <div className="inline-block bg-green-600 text-white px-6 py-2 rounded-full font-medium hover:bg-green-700 transition-colors">
                 Sign In as Giver
               </div>
@@ -50,5 +68,6 @@ export default function LandingPage() {
           </div>
         </div>
       </div>
+    </>
   )
 }
