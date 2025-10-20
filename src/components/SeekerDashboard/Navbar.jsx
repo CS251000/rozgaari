@@ -1,0 +1,115 @@
+"use client";
+
+import Link from "next/link";
+import { Menu, X, } from "lucide-react";
+import logo from '../../../public/assets/logo.png';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Input } from "@/components/ui/input";
+import Image from "next/image";
+import { Button } from "../ui/button";
+
+
+
+export default function SeekerNavbar() {
+
+
+  return (
+    <header className="w-full bg-transparent">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav className="flex h-16 items-center justify-between">
+          {/* left: logo */}
+          <div className="flex items-center gap-4">
+            <Image src={logo} alt="Rozgaari Logo" width={40} height={40} />
+            <Link href="/" className="text-xl font-bold">
+              Rozgaari
+            </Link>
+          </div>
+
+          {/* center: nav links (hidden on small screens) */}
+          <div className="hidden md:flex md:items-center md:space-x-6">
+            <Link href="/" className="text-sm font-medium hover:underline">
+              Seeekr
+            </Link>
+            <Link href="/features" className="text-sm font-medium hover:underline">
+              Features
+            </Link>
+            <Link href="/pricing" className="text-sm font-medium hover:underline">
+              Pricing
+            </Link>
+            <Link href="/docs" className="text-sm font-medium hover:underline">
+              Docs
+            </Link>
+          </div>
+
+  
+              <div className="hidden sm:flex items-center gap-2">
+                <Link href="/signin">
+                  <Button variant="ghost" size="sm">
+                    Sign in
+                  </Button>
+                </Link>
+                <Link href="/signup">
+                  <Button size="sm">Sign up</Button>
+                </Link>
+              </div>
+
+            {/* mobile menu trigger */}
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label="Open menu">
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-80 px-4">
+                  <div className="flex items-center justify-between py-4">
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                    <Image src={logo} alt="Rozgaari Logo" width={40} height={40} />
+                  </div>
+
+                  <div className="mt-4 space-y-4">
+                    <Input placeholder="Search jobs, companies..." aria-label="Search" />
+
+                    <div className="flex flex-col gap-2">
+                      <Link href="/" className="block rounded-lg px-3 py-2 font-medium hover:bg-muted/60">
+                        Home
+                      </Link>
+                      <Link href="/features" className="block rounded-lg px-3 py-2 font-medium hover:bg-muted/60">
+                        Features
+                      </Link>
+                      <Link href="/pricing" className="block rounded-lg px-3 py-2 font-medium hover:bg-muted/60">
+                        Pricing
+                      </Link>
+                      <Link href="/docs" className="block rounded-lg px-3 py-2 font-medium hover:bg-muted/60">
+                        Docs
+                      </Link>
+                    </div>
+
+                    <div className="pt-4">(
+                        <div className="flex gap-2">
+                          <Link href="/signin" className="w-full">
+                            <Button variant="ghost" className="w-full">
+                              Sign in
+                            </Button>
+                          </Link>
+                          <Link href="/signup" className="w-full">
+                            <Button className="w-full">Sign up</Button>
+                          </Link>
+                        </div>
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </nav>
+      </div>
+    </header>
+  );
+}
