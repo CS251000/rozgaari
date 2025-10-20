@@ -19,8 +19,9 @@ import {
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import UserProfile from "../Miscellaneous/UserProfile";
 
-export default function SeekerNavbar() {
+export default function SeekerNavbar({ user = null }) {
   return (
     <header className="w-full bg-transparent">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -55,16 +56,7 @@ export default function SeekerNavbar() {
             </Link>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2">
-            <Link href="/signin">
-              <Button variant="ghost" size="sm">
-                Sign in
-              </Button>
-            </Link>
-            <Link href="/signup">
-              <Button size="sm">Sign up</Button>
-            </Link>
-          </div>
+          <UserProfile user={user} />
 
           {/* mobile menu trigger */}
           <div className="md:hidden">

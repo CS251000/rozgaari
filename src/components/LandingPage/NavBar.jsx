@@ -4,12 +4,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import logo from "../../../public/assets/logo.png";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
+
 import {
   Sheet,
   SheetContent,
@@ -20,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { signout } from "@/lib/auth-actions";
 import { Button } from "../ui/button";
+import UserProfile from "../Miscellaneous/UserProfile";
 
 export default function LandingNavbar({ user = null }) {
   return (
@@ -57,7 +53,7 @@ export default function LandingNavbar({ user = null }) {
           </div>
 
           {/* authentication */}
-          {user ? (
+          {/* {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className="rounded-full focus:outline-none">
@@ -100,7 +96,8 @@ export default function LandingNavbar({ user = null }) {
                 <Button size="sm">Sign up</Button>
               </Link>
             </div>
-          )}
+          )} */}
+          <UserProfile user={user} />
 
           {/* mobile menu trigger */}
           <div className="md:hidden">

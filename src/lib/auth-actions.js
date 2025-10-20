@@ -71,7 +71,9 @@ export async function signup(formData) {
     },
   };
 
-  const { data: signUpData, error: signUpError } = await supabase.auth.signUp(data);
+  const { data: signUpData, error: signUpError } = await supabase.auth.signUp(
+    data
+  );
 
   if (signUpError) {
     console.error("Sign up error:", signUpError);
@@ -114,7 +116,7 @@ export async function signout() {
     redirect("/error");
   }
 
-  redirect("/logout");
+  redirect("/");
 }
 
 export async function signInWithGoogle() {
